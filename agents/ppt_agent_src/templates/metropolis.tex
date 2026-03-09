@@ -1,0 +1,28 @@
+\documentclass[10pt, aspectratio=1610]{beamer}
+
+\usetheme{metropolis}
+\usepackage{appendixnumberbeamer}
+\usepackage{xeCJK}
+\usepackage{booktabs}
+\usepackage[scale=2]{ccicons}
+
+\usepackage{pgfplots}
+\usepgfplotslibrary{dateplot}
+
+\usepackage{xspace}
+\newcommand{\themename}{\textbf{\textsc{metropolis}}\xspace}
+
+\title{<< main_title >>}
+\author{<< author >>}
+
+\begin{document}
+
+\maketitle
+
+<% for slide in slides %>
+\begin{frame}[fragile]{<< slide.title >>}
+  << slide.content >>
+\end{frame}
+<% endfor %>
+
+\end{document}

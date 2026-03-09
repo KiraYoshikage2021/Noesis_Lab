@@ -13,6 +13,7 @@ from __future__ import annotations
 from datetime import datetime
 from enum import Enum
 from typing import Any, Optional
+from typing import List
 
 from pydantic import BaseModel, Field
 
@@ -166,24 +167,25 @@ class TranslateOutput(BaseOutput):
 # 6. 演示文档 Agent —— 输出模型
 # ============================================================
 
-class SlideSection(BaseModel):
-    """单张幻灯片的内容结构"""
-    slide_num   : int           = Field(..., description="幻灯片序号，从 1 开始")
-    title       : str           = Field(..., description="本页标题")
-    bullets     : list[str]     = Field(default_factory=list, description="要点列表")
-    notes       : Optional[str] = Field(None, description="演讲者备注")
+class SlideSchema(BaseModel):
+    # layout_type 定义这页幻灯片的排版格式
+    # 比如："standard_text" (普通文本), "two_column_math" (双栏排版), "theorem_proof" (定理与证明)
+    # 预留好这些类型，后续在渲染高能物理、微分几何或线性代数等复杂公式时，就能根据类型套用不同的 LaTeX 模板
+    layout_type: str = Field(description="幻灯片的排版类型")
+    
+    title: str = Field(description="单页幻灯片的标题")
+    
+    content: str = Field(description="幻灯片的具体内容（支持 Markdown 或纯文本）")
 
 
-class PptOutput(BaseOutput):
-    """
-    演示文档 Agent 的输出。
-    outline_json 供 Python 渲染层消费，pdf_url 是最终产物。
-    """
-    deck_title   : str               = Field(...,  description="演示文稿标题")
-    outline_json : list[SlideSection]= Field(...,  description="结构化大纲，Python 层用它生成 Typst 源码")
-    typst_source : Optional[str]     = Field(None, description="生成的 Typst 源码（调试用）")
-    pdf_url      : Optional[str]     = Field(None, description="编译完成后的 PDF 下载链接")
-
+class PresentationSchema(BaseModel):
+    main_title: str = Field(description="演示文稿的总标题")
+    
+    # default="Noesis Lab" 表示如果在创建时没有特别指定作者，就会默认使用这个名字
+    author: str = Field(default="Noesis Lab", description="演示文稿的作者名字")
+    
+    # List[SlideSchema] 表示这是一个列表，列表里面的每一个元素都必须是上面定义好的 SlideSchema（单页幻灯片）
+    slides: List[SlideSchema] = Field(description="包含多页幻灯片的列表")
 
 # ============================================================
 # 7. Router 统一响应包装

@@ -1,0 +1,86 @@
+\documentclass[10pt, aspectratio=1610]{beamer}
+
+\usetheme{metropolis}
+\usepackage{appendixnumberbeamer}
+\usepackage{xeCJK}
+\usepackage{booktabs}
+\usepackage[scale=2]{ccicons}
+
+\usepackage{pgfplots}
+\usepgfplotslibrary{dateplot}
+
+\usepackage{xspace}
+\newcommand{\themename}{\textbf{\textsc{metropolis}}\xspace}
+
+\title{拉格朗日乘子法与条件极值}
+\author{Noesis Lab}
+
+\begin{document}
+
+\maketitle
+
+
+\begin{frame}[fragile]{标题页}
+  \begin{center}
+\Huge 拉格朗日乘子法与条件极值 \\[2ex]
+\Large Noesis Lab
+\end{center}
+\end{frame}
+
+\begin{frame}[fragile]{动机}
+  在实际使用最小作用量原理时，常涉及约束条件。需要工具求解条件泛函极值。从普通函数的条件极值出发，揭露其几何本质。
+\end{frame}
+
+\begin{frame}[fragile]{普通函数的条件极值}
+  拉格朗日乘子法处理带约束的函数极值。条件极值要求目标函数的一阶全微分为零，但坐标微分不独立。\par
+将一阶全微分视作矢量内积：$\nabla F \cdot d\boldsymbol{q} = 0$，位移矢量 $d\boldsymbol{q}$ 限制在约束平面 $\phi(\boldsymbol{q})=0$ 上。\par
+位移矢量与约束梯度 $\nabla \phi$ 垂直，因此目标函数梯度 $\nabla F$ 与 $\nabla \phi$ 平行。引入拉格朗日乘子 $\lambda$，有 $\nabla F = -\lambda \nabla \phi$。
+\end{frame}
+
+\begin{frame}[fragile]{二维例子}
+  \begin{columns}
+\begin{column}{0.5\textwidth}
+目标函数 $F(x,y)$，全微分：
+$$\mathrm{d}F = \frac{\partial F}{\partial x} \mathrm{d}x + \frac{\partial F}{\partial y} \mathrm{d}y = 0$$
+约束条件：
+$$\phi(x,y)=0$$
+\end{column}
+\begin{column}{0.5\textwidth}
+梯度方程：
+$$\nabla F = -\lambda \nabla \phi$$
+即：
+$$\frac{\partial F}{\partial x} + \lambda \frac{\partial \phi}{\partial x} = 0$$
+$$\frac{\partial F}{\partial y} + \lambda \frac{\partial \phi}{\partial y} = 0$$
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{扩展函数}
+  构造扩展函数，将拉格朗日乘子与约束结合。对于 $n$ 元函数 $F(\boldsymbol{q})$ 和 $s$ 个约束 $\phi_i(\boldsymbol{q})=0$，定义扩展函数：
+$$G(\boldsymbol{q},\lambda_i) = F(\boldsymbol{q}) + \sum_{i=1}^s \lambda_i \phi_i(\boldsymbol{q})$$
+将 $\lambda_i$ 视为自变量，则扩展函数的偏导数为零时，自然包含约束条件。\par
+求 $G$ 的一阶全微分，将变量微分视作独立，可得所需方程。
+\end{frame}
+
+\begin{frame}[fragile]{扩展函数的例子}
+  \begin{columns}
+\begin{column}{0.5\textwidth}
+考虑二维情况，扩展函数：
+$$G(x,y,\lambda) = F(x,y) + \lambda \phi(x,y)$$
+求全微分：
+$$\mathrm{d}G = \left( \frac{\partial F}{\partial x} + \lambda \frac{\partial \phi}{\partial x} \right) \mathrm{d}x + \left( \frac{\partial F}{\partial y} + \lambda \frac{\partial \phi}{\partial y} \right) \mathrm{d}y + \phi \mathrm{d}\lambda = 0$$
+\end{column}
+\begin{column}{0.5\textwidth}
+由此可得三个方程：
+\begin{itemize}
+  \item $\frac{\partial F}{\partial x} + \lambda \frac{\partial \phi}{\partial x} = 0$
+  \item $\frac{\partial F}{\partial y} + \lambda \frac{\partial \phi}{\partial y} = 0$
+  \item $\phi(x,y) = 0$
+\end{itemize}
+与拉格朗日乘子法结论相同。
+\end{column}
+\end{columns}
+\end{frame}
+
+
+\end{document}
